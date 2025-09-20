@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tekstil Atıkları - Çözümler ve Sürdürülebilirlik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #2d5016 0%, #486818 25%, #68b21f 50%, #4ade80 75%, #86efac 100%);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(134, 239, 172, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(104, 178, 31, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(74, 222, 128, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(45, 80, 22, 0.1);
+            border-bottom: 1px solid rgba(104, 178, 31, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2d5016;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo::before {
+            content: "♻️";
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .logo::after {
+            content: " - Birlikte Değiştirelim";
+            font-size: 0.9rem;
+            color: #68b21f;
+            margin-left: 10px;
+            font-weight: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d5016;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #68b21f, #4ade80);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(104, 178, 31, 0.3);
+        }
+
+        main {
+            margin-top: 100px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1::after {
+            content: " 💚";
+            animation: pulse 2s infinite;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero::after {
+            content: "🌍 Birlikte başarabiliriz! 🤝";
+            display: block;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1s ease 0.4s both;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(104, 178, 31, 0.4);
+        }
+
+        .solutions-section {
+            background: white;
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .solutions-section::before {
+            content: "🌍 Değişimi sen başlat, diğerleri takip etsin! Her çözüm bir umut, her hareket bir gelecek...";
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #68b21f, #4ade80);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            text-align: center;
+            max-width: 90%;
+            box-shadow: 0 5px 15px rgba(104, 178, 31, 0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #68b21f, #4ade80);
+            border-radius: 2px;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .solution-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #68b21f, #4ade80);
+        }
+
+        .solution-card::after {
+            content: "Yardıma hazırız! 🤗";
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.8rem;
+            color: #68b21f;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .solution-card:hover::after {
+            opacity: 1;
+        }
+
+        .solution-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .solution-card h3 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-list {
+            list-style: none;
+            color: #4a5568;
+        }
+
+        .solution-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .solution-list li::before {
+            content: "🌱";
+            position: absolute;
+            left: 0;
+            color: #68b21f;
+            font-weight: bold;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #1f2937 0%, #2d5016 50%, #374151 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(104, 178, 31, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(74, 222, 128, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #86efac;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f7fee7 100%);
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .action-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(104, 178, 31, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(134, 239, 172, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            border-left: 4px solid #68b21f;
+        }
+
+        .action-card::before {
+            content: "Size yardım etmeye hazırız! 🌟";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #68b21f;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-card:hover::before {
+            opacity: 1;
+            top: -35px;
+        }
+
+        .action-card button {
+            background: linear-gradient(135deg, #68b21f, #4ade80);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(104, 178, 31, 0.3);
+        }
+
+        .action-card button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(104, 178, 31, 0.4);
+            background: linear-gradient(135deg, #4ade80, #86efac);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #2d5016 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .help-tooltip {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #68b21f;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            animation: slideInRight 0.5s ease, pulse 2s infinite 3s;
+            box-shadow: 0 5px 20px rgba(104, 178, 31, 0.3);
+            cursor: pointer;
+        }
+
+        .help-tooltip::before {
+            content: "💬 ";
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: rotate(-5deg) translateY(0);
+            }
+            40% {
+                transform: rotate(-5deg) translateY(-10px);
+            }
+            60% {
+                transform: rotate(-5deg) translateY(-5px);
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">EkoTekstil</div>
+            <ul class="nav-links">
+                <li><a href="#anasayfa">Ana Sayfa</a></li>
+                <li><a href="#cozumler">Çözümler</a></li>
+                <li><a href="#istatistikler">İstatistikler</a></li>
+                <li><a href="#harekete-gec">Harekete Geç</a></li>
+            </ul>
+            <button class="mobile-menu">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="anasayfa" class="hero">
+            <div class="container">
+                <h1>Tekstil Atıkları Sorununun Çözümü</h1>
+                <p>Her yıl milyonlarca ton kıyafet çöpe gidiyor. Sürdürülebilir tekstil endüstrisi için birlikte hareket edelim ve çevreci çözümler üretelim.</p>
+                <div style="margin: 1.5rem 0; font-size: 1.2rem; font-weight: 600;">
+                    🤝 Sen de bu harekete katıl! Küçük adımların büyük değişimlere yol açtığını biliyoruz.
+                </div>
+                <a href="#cozumler" class="cta-button">Çözümleri Keşfet</a>
+            </div>
+        </section>
+
+        <section id="cozumler" class="solutions-section">
+            <div class="container">
+                <h2 class="section-title">Kapsamlı Çözüm Yaklaşımları</h2>
+                <p style="text-align: center; font-size: 1.1rem; color: #4a5568; margin-bottom: 1rem;">
+                    💡 Her çözüm senin katkınla mümkün! Hangi alanda yardım etmek istiyorsun?
+                </p>
+                <div style="text-align: center; font-size: 1rem; color: #68b21f; font-weight: 600; margin-bottom: 2rem;">
+                    👥 Şu ana kadar <span style="color: #2d5016;">2,847</span> kişi bu harekete katıldı. Sen de aramıza katıl!
+                </div>
+                
+                <div class="solutions-grid">
+                    <div class="solution-card">
+                        <span class="solution-icon">🏭</span>
+                        <h3>Üretim Aşamasında Çözüm</h3>
+                        <div style="background: #f0fdf4; padding: 10px; border-radius: 10px; margin-bottom: 15px; font-size: 0.9rem; color: #2d5016;">
+                            🤝 Üretici misin? Bu alana odaklan ve binlerce kişiye ilham ol!
+                        </div>
+                        <ul class="solution-list">
+                            <li>Geri dönüştürülebilir ve doğada çözünebilen kumaşlar (organik pamuk, kenevir, bambu)</li>
+                            <li>Sıfır atık tasarım anlayışıyla üretim</li>
+                            <li>Kesim fazlalarını yeniden kullanma</li>
+                            <li>Dayanıklı ve kaliteli ürün üretimi</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-card">
+                        <span class="solution-icon">👥</span>
+                        <h3>Tüketim Alışkanlıklarında Çözüm</h3>
+                        <div style="background: #f0fdf4; padding: 10px; border-radius: 10px; margin-bottom: 15px; font-size: 0.9rem; color: #2d5016;">
+                            💪 En kolay başlangıç! Hemen bugün değişime sen öncülük et!
+                        </div>
+                        <ul class="solution-list">
+                            <li>İkinci el ve takas kültürünü teşvik</li>
+                            <li>Onarım kültürünü geri getirme</li>
+                            <li>Kapsül gardırop alışkanlığı</li>
+                            <li>Bilinçli tüketim davranışları</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-card">
+                        <span class="solution-icon">♻️</span>
+                        <h3>Atık Yönetimi ve Geri Dönüşüm</h3>
+                        <div style="background: #f0fdf4; padding: 10px; border-radius: 10px; margin-bottom: 15px; font-size: 0.9rem; color: #2d5016;">
+                            🌟 Toplumuna hizmet et! Atık toplama noktaları kurulmasına yardım et!
+                        </div>
+                        <ul class="solution-list">
+                            <li>Kıyafet toplama merkezleri kurma</li>
+                            <li>Mekanik geri dönüşüm sistemleri</li>
+                            <li>Kimyasal geri dönüşüm teknolojileri</li>
+                            <li>Yeniden kullanım ağları oluşturma</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-card">
+                        <span class="solution-icon">🔬</span>
+                        <h3>Teknoloji ve İnovasyon</h3>
+                        <div style="background: #f0fdf4; padding: 10px; border-radius: 10px; margin-bottom: 15px; font-size: 0.9rem; color: #2d5016;">
+                            🚀 Teknoloji meraklısı mısın? Geleceği sen şekillendir!
+                        </div>
+                        <ul class="solution-list">
+                            <li>Biyoteknoloji ile çözümler</li>
+                            <li>Doğal lifleri parçalayan enzimler</li>
+                            <li>Akıllı tekstil teknolojileri</li>
+                            <li>Uzun ömürlü ve geri dönüştürülmesi kolay kumaşlar</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-card">
+                        <span class="solution-icon">⚖️</span>
+                        <h3>Yasal Düzenlemeler</h3>
+                        <div style="background: #f0fdf4; padding: 10px; border-radius: 10px; margin-bottom: 15px; font-size: 0.9rem; color: #2d5016;">
+                            📢 Sesini duyur! Politika yapıcıları etkileyebilir, kanunları değiştirebilirsin!
+                        </div>
+                        <ul class="solution-list">
+                            <li>Hızlı moda markalarına geri dönüşüm zorunluluğu</li>
+                            <li>Üreticilere "geri alma sistemi" şartı</li>
+                            <li>Çevreci şirketlere teşvik, kirleticilere vergi</li>
+                            <li>Uluslararası standartlar ve yaptırımlar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="istatistikler" class="stats-section">
+            <div class="container">
+                <h2 class="section-title" style="color: white;">Tekstil Atıkları Gerçekleri</h2>
+                <p style="text-align: center; font-size: 1.2rem; color: #86efac; margin-bottom: 1rem;">
+                    📊 Bu sayılar değişebilir - ama sadece senin yardımınla!
+                </p>
+                <div style="text-align: center; font-size: 1rem; color: white; margin-bottom: 2rem;">
+                    🔥 <strong>ACIL:</strong> Durumu değiştirmek için harekete geçme zamanı geldi!
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">92M</div>
+                        <p>Ton tekstil atığı yılda dünya genelinde üretiliyor</p>
+                        <div style="margin-top: 10px; font-size: 0.9rem; color: #86efac;">
+                            💪 Sen bu sayıyı azaltmaya yardım et!
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">%73</div>
+                        <p>Tekstil atıklarının yakılarak veya çöplüğe gömülerek imha ediliyor</p>
+                        <div style="margin-top: 10px; font-size: 0.9rem; color: #86efac;">
+                            ♻️ Geri dönüşüme sen öncülük et!
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">200</div>
+                        <p>Yıl sentetik kumaşların doğada tamamen çözünme süresi</p>
+                        <div style="margin-top: 10px; font-size: 0.9rem; color: #86efac;">
+                            🌱 Doğal alternatifleri sen destekle!
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">%12</div>
+                        <p>Tekstil atıklarının geri dönüştürülme oranı</p>
+                        <div style="margin-top: 10px; font-size: 0.9rem; color: #86efac;">
+                            🎯 Hedef %50! Birlikte başarabiliriz!
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                        <h3 style="color: #86efac; margin-bottom: 15px;">🚀 Değişimin Gücü Sende!</h3>
+                        <p style="font-size: 1.1rem;">Her gün 100+ kişi bu sayfayı ziyaret ediyor ve harekete geçiyor. Sen de onlardan biri ol!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="harekete-gec" class="action-section">
+            <div class="container">
+                <h2 class="section-title">Sen de Harekete Geç! 🤝</h2>
+                <p style="text-align: center; font-size: 1.1rem; color: #4a5568; margin-bottom: 2rem;">
+                    Size yardım etmek için buradayız! Hangi adımı atmanız gerektiğini birlikte keşfedelim 💚
+                </p>
+                <div style="text-align: center; background: linear-gradient(135deg, #68b21f, #4ade80); color: white; padding: 20px; border-radius: 15px; margin-bottom: 3rem;">
+                    <h3 style="margin-bottom: 15px;">🌍 TEK BİR HAREKETE İHTİYACIMIZ VAR!</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 15px;">Bu sayfayı 5 arkadaşınla paylaş ve domino etkisi başlasın!</p>
+                    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+                        <button onclick="shareToSocial('whatsapp')" style="background: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: bold;">📱 WhatsApp'ta Paylaş</button>
+                        <button onclick="shareToSocial('twitter')" style="background: #1DA1F2; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: bold;">🐦 Twitter'da Paylaş</button>
+                        <button onclick="shareToSocial('facebook')" style="background: #4267B2; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: bold;">📘 Facebook'ta Paylaş</button>
+                    </div>
+                </div>
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>🏪 İkinci El Alışveriş</h3>
+                        <p>Vintage ve second-hand mağazalardan alışveriş yaparak tekstil atıklarını azalt.</p>
+                        <div style="background: #f0fdf4; padding: 10px; border-radius: 8px; margin: 10px 0; font-size: 0.9rem; color: #2d5016;">
+                            💡 <strong>Bugün başla:</strong>
